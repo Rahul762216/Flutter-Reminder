@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Reminder App</title>
+  </head>
+  <body>
+    <h2>Set Your Reminder</h2>
+
+    <label>Day of Week:</label>
+    <select id="day">
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+      <option>Friday</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+    <br /><br />
+
+    <label>Time:</label>
+    <input type="time" id="time" />
+    <br /><br />
+
+    <label>Activity:</label>
+    <select id="activity">
+      <option>Wake up</option>
+      <option>Go to gym</option>
+      <option>Breakfast</option>
+      <option>Meetings</option>
+      <option>Lunch</option>
+      <option>Quick nap</option>
+      <option>Go to library</option>
+      <option>Dinner</option>
+      <option>Go to sleep</option>
+    </select>
+    <br /><br />
+
+    <button onclick="saveReminder()">Set Reminder</button>
+
+    <h3>Saved Reminders:</h3>
+    <ul id="reminderList"></ul>
+
+    <script>
+      async function saveReminder() {
+        const reminder = {
+          day: document.getElementById("day").value,
+          time: document.getElementById("time").value,
+          activity: document.getElementById("activity").value,
+        };
+
+        await fetch("http://localhost:8080/api/reminders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reminder),
+        });
+
+        loadReminders();
+      }
+
+      async function loadReminders() {
+        const res = await fetch("http://localhost:8080/api/reminders");
+        const data = await res.json();
+
+        const list = document.getElementById("reminderList");
+        list.innerHTML = "";
+        data.forEach((r) => {
+          let li = document.createElement("li");
+          li.textContent = `${r.day} - ${r.time} : ${r.activity}`;
+          list.appendChild(li);
+        });
+      }
+
+      loadReminders();
+    </script>
+  </body>
+</html>

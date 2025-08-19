@@ -1,0 +1,2 @@
+com.example.reminderapp.controller.ReminderController
+com.example.ReminderApp.controller.ReminderController
